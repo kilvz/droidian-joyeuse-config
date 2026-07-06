@@ -38,6 +38,26 @@ These are relative symlinks -> `../vendor_extra/lib(64)/hw/camera.qcom.so`
 
 Set `ro.hardware.camera=qcom` in `waydroid.prop`.
 
+## ADSP Stutter Fix
+
+The ADSP (Audio DSP) crashes every ~1.6s on certain miatoll devices running
+Android 10 firmware, causing LPASS SSR (SubSystem Restart) and audio/video
+stutter in both Droidian host and Waydroid.
+
+**Root cause:** Corrupted sensor calibration data in the persist partition
+causes `sensor_pd` to crash with a firmware CPU exception on the Sensor
+Execution Environment (`SNS_SEE_I_0`).
+
+This triggers SubSystem Restart (SSR), which resets the entire ADSP —
+taking LPASS (audio) offline for ~500ms each time.
+
+**Fix:** Clear the sensor registry and regenerate from scratch.
+
+```bash
+sudo bash fix-adsp-stutter.sh
+sudo reboot
+```
+
 ## Applying Patches
 
 ```bash
