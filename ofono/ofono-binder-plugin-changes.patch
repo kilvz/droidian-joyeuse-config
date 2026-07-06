@@ -1,0 +1,17 @@
+# System file changes (outside repo)
+# =====================================
+
+# 1. /usr/bin/ofono2mm - sort modems by path so /ril_0 is Modem/0
+#    + PYTHONPATH fix via systemd drop-in
+
+# 2. /usr/lib/python3/dist-packages/dbus_next/aio/message_bus.py
+#    - catch BlockingIOError in write_callback (Python 3.13)
+
+# 3. /usr/lib/systemd/system/ModemManager.service.d/10-ofono2mm.conf
+#    - added Environment=PYTHONPATH=/usr/lib/ofono2mm
+
+# 4. /etc/ofono/binder.d/90-miatoll.conf
+#    - corrected slot config
+
+# 5. /etc/systemd/system/ofono.service.d/debug.conf
+#    - GLOG_binder_plugin_log=6 commented out
